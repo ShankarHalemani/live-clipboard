@@ -48,5 +48,5 @@ body.in-room #tab-history .list,body.in-room #tab-files .list,body.in-room #tab-
 #createForm input{max-width:300px;text-transform:uppercase}
 
 /* Bottom action bar: centered */
-#tab-live .row.between{flex-direction:column;justify-content:center;gap:8px;text-align:center}
+#tab-live .row.between{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;margin-top:6px}
 #tab-live .row.between .row{flex-wrap:wrap;justify-content:center}
