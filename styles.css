@@ -38,3 +38,11 @@ dialog{background:var(--card);color:var(--text);border:1px solid var(--line);bor
 dialog::backdrop{background:#0008}
 #qr{background:#fff;padding:10px;display:inline-block;border-radius:8px;margin:8px 0}
 details{margin-top:14px;text-align:left}
+
+/* Full-screen room layout */
+body.in-room{padding:0;display:block}
+body.in-room #room{max-width:none;height:100vh;border-radius:0;border:0;display:flex;flex-direction:column;padding:12px}
+body.in-room .tab:not([hidden]){flex:1;min-height:0;display:flex;flex-direction:column}
+body.in-room #tab-live textarea{flex:1;min-height:0;resize:none;font-size:17px}
+body.in-room #tab-history .list,body.in-room #tab-files .list,body.in-room #tab-images .grid{overflow:auto}
+#createForm input{max-width:300px;text-transform:uppercase}

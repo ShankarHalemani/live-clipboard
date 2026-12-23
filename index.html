@@ -13,10 +13,13 @@
 <section id="home" class="card center">
   <h1>⚡ <span id="appName">LiveClip</span></h1>
   <p class="muted">Real-time cross-device clipboard. No sign-up.</p>
-  <button id="createBtn" class="btn primary">Create room</button>
+  <form id="createForm" class="row">
+    <input id="newName" placeholder="Room name (3-7 letters/digits, optional)" maxlength="7" autocapitalize="characters" autocomplete="off" pattern="[A-Za-z0-9]{3,7}">
+    <button id="createBtn" class="btn primary">Create room</button>
+  </form>
   <div class="or">or</div>
   <form id="joinForm" class="row">
-    <input id="joinCode" placeholder="Room code" maxlength="12" autocapitalize="characters" autocomplete="off" required>
+    <input id="joinCode" placeholder="Room name" maxlength="7" autocapitalize="characters" autocomplete="off" required>
     <button class="btn">Join room</button>
   </form>
   <p class="hint">Create or join a room, then share live text, clips, images and files (up to <span class="maxmb">50</span> MB). Items are kept until you delete them.</p>
@@ -31,7 +34,7 @@
   <header class="bar">
     <div><b id="roomCode"></b> <span id="status" class="dot" title="connection"></span></div>
     <div class="row">
-      <button id="shareBtn" class="btn small">Share</button>
+      <button id="fsBtn" class="btn small">Full screen</button>`n      <button id="shareBtn" class="btn small">Share</button>
       <button id="lockBtn" class="btn small" hidden>Lock</button>
       <button id="leaveBtn" class="btn small">Leave</button>
     </div>

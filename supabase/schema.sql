@@ -3,7 +3,7 @@
 create extension if not exists pgcrypto;
 
 create table if not exists public.rooms (
-  code        text primary key check (code ~ '^[A-Z0-9]{6,12}$'),
+  code        text primary key check (code ~ '^[A-Z0-9]{3,7}$'),
   live_text   text not null default '',
   locked      boolean not null default false,
   host_token  text not null,

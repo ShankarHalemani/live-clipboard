@@ -39,7 +39,7 @@
     if (!data) return toast("Room not found");
     code = c; locked = data.locked; isHost = !!localStorage.getItem("host:" + c);
     history.replaceState(null, "", "?room=" + c);
-    $("home").hidden = true; $("room").hidden = false;
+    $("home").hidden = true; $("room").hidden = false; document.body.classList.add("in-room");
     $("roomCode").textContent = c;
     $("liveText").value = data.live_text; lastSent = data.live_text;
     updateStats(); applyLock();
@@ -68,7 +68,7 @@
     if (channel) sb.removeChannel(channel);
     channel = null; code = null; clips = [];
     history.replaceState(null, "", location.pathname);
-    $("room").hidden = true; $("home").hidden = false;
+    $("room").hidden = true; $("home").hidden = false; document.body.classList.remove("in-room");
   }
 
   function applyLock() {
@@ -172,7 +172,7 @@
   }
 
   // ---------- Wiring ----------
-  $("createBtn").onclick = createRoom;
+  $("createForm").onsubmit = (e) => { e.preventDefault(); createRoom(); };
   $("joinForm").onsubmit = (e) => { e.preventDefault(); enter($("joinCode").value); };
   $("leaveBtn").onclick = leave;
   $("copyLive").onclick = () => copy($("liveText").value);
@@ -193,6 +193,7 @@
     $("qr").innerHTML = qr.createSvgTag({ cellSize: 5, margin: 0 });
     $("shareUrl").value = url; $("shareDlg").showModal();
   };
+  $("fsBtn").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => toast("Full screen not allowed"));
   $("copyUrl").onclick = () => copy($("shareUrl").value);
   $("closeShare").onclick = () => $("shareDlg").close();
 
