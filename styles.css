@@ -46,3 +46,7 @@ body.in-room .tab:not([hidden]){flex:1;min-height:0;display:flex;flex-direction:
 body.in-room #tab-live textarea{flex:1;min-height:0;resize:none;font-size:17px}
 body.in-room #tab-history .list,body.in-room #tab-files .list,body.in-room #tab-images .grid{overflow:auto}
 #createForm input{max-width:300px;text-transform:uppercase}
+
+/* Bottom action bar: centered, with room below so overlays do not cover it */
+#tab-live .row.between{flex-direction:column;justify-content:center;gap:8px;text-align:center;padding-bottom:56px}
+#tab-live .row.between .row{flex-wrap:wrap;justify-content:center}
