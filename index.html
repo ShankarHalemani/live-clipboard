@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveClip - Real-Time Cross-Device Clipboard</title>
+<meta name="description" content="Share text, clips, images and files (up to 50 MB) across devices in real time. No sign-up.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="toast" class="toast" hidden></div>
+
+<section id="home" class="card center">
+  <h1>⚡ <span id="appName">LiveClip</span></h1>
+  <p class="muted">Real-time cross-device clipboard. No sign-up.</p>
+  <button id="createBtn" class="btn primary">Create room</button>
+  <div class="or">or</div>
+  <form id="joinForm" class="row">
+    <input id="joinCode" placeholder="Room code" maxlength="12" autocapitalize="characters" autocomplete="off" required>
+    <button class="btn">Join room</button>
+  </form>
+  <p class="hint">Create or join a room, then share live text, clips, images and files (up to <span class="maxmb">50</span> MB). Items are kept until you delete them.</p>
+  <details>
+    <summary>Frequently asked questions</summary>
+    <p><b>Phone to PC?</b> Create a room on the PC, tap Share to show a QR code, scan it with the phone.</p>
+    <p><b>How long are files kept?</b> Until someone deletes them.</p>
+  </details>
+</section>
+
+<section id="room" class="card" hidden>
+  <header class="bar">
+    <div><b id="roomCode"></b> <span id="status" class="dot" title="connection"></span></div>
+    <div class="row">
+      <button id="shareBtn" class="btn small">Share</button>
+      <button id="lockBtn" class="btn small" hidden>Lock</button>
+      <button id="leaveBtn" class="btn small">Leave</button>
+    </div>
+  </header>
+  <div id="lockedBanner" class="banner" hidden>🔒 This room is locked by the host (read-only).</div>
+
+  <nav class="tabs">
+    <button data-tab="live" class="active">Live text</button>
+    <button data-tab="history">History</button>
+    <button data-tab="images">Images</button>
+    <button data-tab="files">Files</button>
+  </nav>
+
+  <div id="tab-live" class="tab">
+    <textarea id="liveText" placeholder="Type or paste here. It syncs live to everyone in the room."></textarea>
+    <div class="row between">
+      <span id="stats" class="muted">0 chars · 0 words</span>
+      <span class="row">
+        <button id="copyLive" class="btn small">Copy</button>
+        <button id="saveLive" class="btn small">Save to history</button>
+        <button id="clearLive" class="btn small">Clear</button>
+      </span>
+    </div>
+  </div>
+
+  <div id="tab-history" class="tab" hidden>
+    <div id="historyList" class="list"></div>
+  </div>
+
+  <div id="tab-images" class="tab" hidden>
+    <div class="drop" id="dropImages">Drop images here or click to upload (auto-compressed)</div>
+    <input id="imgInput" type="file" accept="image/*" multiple hidden>
+    <div id="imageList" class="grid"></div>
+  </div>
+
+  <div id="tab-files" class="tab" hidden>
+    <div class="drop" id="dropFiles">Drop files here or click to upload (max <span class="maxmb">50</span> MB)</div>
+    <input id="fileInput" type="file" multiple hidden>
+    <div id="fileList" class="list"></div>
+  </div>
+</section>
+
+<dialog id="shareDlg">
+  <div class="center">
+    <h3>Scan to join</h3>
+    <div id="qr"></div>
+    <input id="shareUrl" readonly>
+    <div class="row"><button id="copyUrl" class="btn small">Copy link</button><button id="closeShare" class="btn small">Close</button></div>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
