@@ -24,11 +24,15 @@
 
   // ---------- Room lifecycle ----------
   async function createRoom() {
-    for (let i = 0; i < 5; i++) {
-      const c = rand(6), token = rand(24);
+    const want = $("newName").value.trim().toUpperCase();
+    if (want && !/^[A-Z0-9]{3,7}$/.test(want)) return toast("Room name: 3-7 letters or digits");
+    const tries = want ? 1 : 5;
+    for (let i = 0; i < tries; i++) {
+      const c = want || rand(6), token = rand(24);
       const { error } = await sb.rpc("create_room", { p_code: c, p_token: token });
       if (!error) { localStorage.setItem("host:" + c, token); return enter(c); }
       if (error.code !== "23505") return toast("Could not create room: " + error.message);
+      if (want) return toast('"' + want + '" is taken. Pick another name, or use Join to enter it.');
     }
   }
 
